@@ -1,0 +1,335 @@
+<!DOCTYPE HTML>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academia Dev</title>
+  <style>
+
+    /* — Reset básico — */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #121212;
+      background-color: #f5f4f0;
+      line-height: 1.6;
+    }
+
+    .contenedor {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* — CABECERA Y MENÚ DESPLEGABLE — */
+    .cabecera {
+      background: #ffffff;
+      border-bottom: 1px solid #c4c8c8;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .cabecera-interior {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px; /* Altura fija para alineación */
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #e60049;
+      text-decoration: none;
+    }
+
+    /* Checkbox oculto */
+    .toggle-menu-input {
+      display: none;
+    }
+
+    /* Botón Hamburguesa */
+    .hamburguesa {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 0.5rem;
+      z-index: 102;
+    }
+
+    .hamburguesa span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #121212;
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease;
+    }
+
+    /* Animación del botón a "X" */
+    .toggle-menu-input:checked ~ .hamburguesa span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+      background-color: #e60049;
+    }
+    .toggle-menu-input:checked ~ .hamburguesa span:nth-child(2) {
+      opacity: 0;
+    }
+    .toggle-menu-input:checked ~ .hamburguesa span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+      background-color: #e60049;
+    }
+
+    /* MENÚ DESPLEGABLE MÓVIL (Cortina hacia abajo) */
+    .nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background: #ffffff;
+      border-bottom: 3px solid #e60049;
+      box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      
+      /* Efecto de despliegue */
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease-in-out, padding 0.3s ease;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: #121212;
+      padding: 0.85rem 1.5rem;
+      font-weight: 500;
+      border-top: 1px solid #f5f4f0;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav a:hover {
+      background: #e60049;
+      color: #ffffff;
+    }
+
+    /* Desplegar el menú al marcar el checkbox */
+    .toggle-menu-input:checked ~ .nav {
+      max-height: 300px; /* Altura suficiente para mostrar los enlaces */
+      padding: 0.5rem 0;
+    }
+
+    /* — Versión Escritorio (Menú fijo horizontal) — */
+    @media (min-width: 768px) {
+      .hamburguesa {
+        display: none;
+      }
+
+      .nav {
+        position: static;
+        flex-direction: row;
+        width: auto;
+        box-shadow: none;
+        border-bottom: none;
+        max-height: none;
+        overflow: visible;
+        padding: 0;
+      }
+
+      .nav a {
+        border-top: none;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+      }
+
+      .nav a:hover {
+        background: #e60049;
+        color: #ffffff;
+      }
+    }
+
+    /* — HERO — */
+    .hero {
+      background: linear-gradient(135deg, #6b0f2b 0%, #e60049 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: clamp(3rem, 10vw, 6rem) 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 5vw, 3.5rem);
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      opacity: 0.95;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    .btn-hero {
+      display: inline-block;
+      background: #ffffff;
+      color: #6b0f2b;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s, background-color 0.2s;
+    }
+
+    .btn-hero:hover {
+      transform: translateY(-2px);
+      background: #d4a373;
+    }
+
+    /* — SECCIÓN TARJETAS — */
+    .seccion {
+      padding: clamp(2rem, 6vw, 5rem) 0;
+    }
+
+    .seccion-titulo {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .seccion-titulo h2 {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      color: #6b0f2b;
+    }
+
+    .seccion-titulo p {
+      color: #b06434;
+      font-weight: 500;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .tarjeta {
+      background: #ffffff;
+      border: 1px solid #c4c8c8;
+      border-radius: 10px;
+      padding: 1.75rem;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .tarjeta:hover {
+      box-shadow: 0 4px 20px rgba(107, 15, 43, 0.12);
+      border-color: #e60049;
+    }
+
+    .tarjeta-icono {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .tarjeta h3 {
+      font-size: 1.1rem;
+      color: #6b0f2b;
+      margin-bottom: 0.5rem;
+    }
+
+    .tarjeta p {
+      color: #121212;
+      font-size: 0.95rem;
+      opacity: 0.85;
+    }
+
+    /* — FOOTER — */
+    .pie {
+      background: #121212;
+      color: #c4c8c8;
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.875rem;
+      border-top: 3px solid #b06434;
+    }
+
+    .pie a { color: #d4a373; text-decoration: none; }
+    .pie a:hover { color: #e60049; }
+
+  </style>
+</head>
+<body>
+
+  <!-- CABECERA CON MENÚ DESPLEGABLE -->
+  <header class="cabecera">
+    <div class="contenedor cabecera-interior">
+      
+      <a href="/" class="logo">AcademiaDev</a>
+
+      <!-- Control del desplegable -->
+      <input type="checkbox" id="toggle-menu" class="toggle-menu-input">
+      <label for="toggle-menu" class="hamburguesa" aria-label="Abrir menú">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <!-- Menú que se despliega hacia abajo -->
+      <nav class="nav">
+        <a href="#">Inicio</a>
+        <a href="#cursos">Cursos</a>
+        <a href="#precios">Planes</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Impulsa tu carrera en tecnología</h1>
+    <p>Aprende desarrollo web, móvil y bases de datos con proyectos prácticos.</p>
+    <a href="#cursos" class="btn-hero">Explorar Cursos</a>
+  </section>
+
+  <!-- SECCIÓN TARJETAS -->
+  <section class="seccion" id="cursos">
+    <div class="contenedor">
+      <div class="seccion-titulo">
+        <h2>Rutas de Aprendizaje</h2>
+        <p>Especialízate en las tecnologías más demandadas</p>
+      </div>
+      <div class="grid">
+        <article class="tarjeta">
+          <div class="tarjeta-icono">💻</div>
+          <h3>Frontend Moderno</h3>
+          <p>Domina HTML5, CSS3, JavaScript y frameworks para crear interfaces dinámicas.</p>
+        </article>
+        <article class="tarjeta">
+          <div class="tarjeta-icono">⚙️</div>
+          <h3>Backend & APIs</h3>
+          <p>Crea servidores robustos y arquitecturas escalables con Node.js y Express.</p>
+        </article>
+        <article class="tarjeta">
+          <div class="tarjeta-icono">📱</div>
+          <h3>Desarrollo Móvil</h3>
+          <p>Construye aplicaciones multiplataforma de alto rendimiento con Flutter y Dart.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="pie">
+    <p>© 2026 AcademiaDev. <a href="#">Términos y Condiciones</a></p>
+  </footer>
+
+</body>
+</html>
